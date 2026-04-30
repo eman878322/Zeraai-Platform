@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتجر الزراعي - زراعي</title>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> زراعي
+            </a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="marketplace.html" class="active">المتجر</a></li>
+                <li><a href="guide.html">إرشاد المحاصيل</a></li>
+                <li><a href="chat.html">المساعد الذكي 🤖</a></li>
+                <li><a href="login.html" class="btn btn-primary" style="padding: 10px 24px;">تسجيل الدخول <i class="fas fa-user ml-2"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header" style="background: linear-gradient(rgba(27,94,32,0.85), rgba(15,23,42,0.9)), url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div class="container" data-aos="fade-down">
+            <h1>المتجر الزراعي المتكامل</h1>
+            <p>أفضل المنتجات وأجود المعدات الزراعية لتزويد مزرعتك بأعلى مستويات الجودة والحماية.</p>
+            
+            <div class="filters" data-aos="fade-up" data-aos-delay="200">
+                <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
+                <button class="filter-btn" onclick="filterProducts('fertilizer', this)">أسمدة زراعية</button>
+                <button class="filter-btn" onclick="filterProducts('seed', this)">بذور منتقاه</button>
+                <button class="filter-btn" onclick="filterProducts('pesticide', this)">مبيدات</button>
+                <button class="filter-btn" onclick="filterProducts('tool', this)">أدوات حديثة</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Grid -->
+    <section class="container product-grid">
+        
+        <!-- Product 1 -->
+        <div class="product-card" data-category="fertilizer" data-aos="fade-up" data-aos-delay="100">
+            <div class="product-badge">الأكثر مبيعاً</div>
+            <div class="product-img-wrapper">
+                <img src="assets/images/urea_bag.png" alt="سماد يوريا" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">سماد يوريا 46% (50 كجم)</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-light">(120 تقييم)</span>
+                </div>
+                <div class="product-price">450 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('سماد يوريا 46%', 450)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=سماد يوريا 46%&price=450" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card" data-category="seed" data-aos="fade-up" data-aos-delay="200">
+            <div class="product-badge">جديد</div>
+            <div class="product-img-wrapper">
+                <img src="assets/images/strawberry_seeds.png" alt="بذور فراولة" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">بذور فراولة "سويت شيري" هجين</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="text-light">(85 تقييم)</span>
+                </div>
+                <div class="product-price">140 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('بذور فراولة', 140)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=بذور فراولة&price=140" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" data-category="pesticide" data-aos="fade-up" data-aos-delay="300">
+            <div class="product-img-wrapper">
+                <img src="assets/images/insecticide_bottle.png" alt="مبيد حشري" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">مبيد حشري شامل (1 لتر)</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-light">(45 تقييم)</span>
+                </div>
+                <div class="product-price">200 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('مبيد حشري شامل', 200)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=مبيد حشري شامل&price=200" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card" data-category="tool" data-aos="fade-up" data-aos-delay="100">
+            <div class="product-badge">خصم 10%</div>
+            <div class="product-img-wrapper">
+                <img src="assets/images/power_tiller.png" alt="جرار يدوي" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">جرار يدوي (عزاقة) حديثة</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-light">(300 تقييم)</span>
+                </div>
+                <div class="product-price">1,200 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('جرار يدوي', 1200)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=جرار يدوي&price=1200" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card" data-category="fertilizer" data-aos="fade-up" data-aos-delay="200">
+            <div class="product-img-wrapper">
+                <img src="assets/images/npk_bag.png" alt="سماد NPK" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">سماد NPK مركب (25 كجم)</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="text-light">(210 تقييم)</span>
+                </div>
+                <div class="product-price">850 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('سماد NPK', 850)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=سماد NPK&price=850" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card" data-category="tool" data-aos="fade-up" data-aos-delay="300">
+            <div class="product-badge">احترافي</div>
+            <div class="product-img-wrapper">
+                <img src="assets/images/pruning_shears.png" alt="مقص تقليم" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">مقص تقليم الأشجار الصلب</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-light">(56 تقييم)</span>
+                </div>
+                <div class="product-price">180 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('مقص تقليم', 180)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=مقص تقليم&price=180" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card" data-category="seed" data-aos="fade-up" data-aos-delay="100">
+            <div class="product-badge">جديد</div>
+            <div class="product-img-wrapper">
+                <img src="assets/images/mango_seeds.png" alt="بذور مانجو" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">بذور مانجو عويس ممتازة</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-light">(110 تقييم)</span>
+                </div>
+                <div class="product-price">220 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('بذور مانجو', 220)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=بذور مانجو&price=220" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card" data-category="tool" data-aos="fade-up" data-aos-delay="200">
+            <div class="product-img-wrapper">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Soil_moisture_sensor.JPG/960px-Soil_moisture_sensor.JPG" alt="رطوبة" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">مقياس رطوبة التربة الذكي</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="text-light">(340 تقييم)</span>
+                </div>
+                <div class="product-price">550 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('مقياس رطوبة التربة', 550)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=مقياس رطوبة التربة&price=550" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 9 -->
+        <div class="product-card" data-category="fertilizer" data-aos="fade-up" data-aos-delay="300">
+            <div class="product-badge">الأكثر مبيعاً</div>
+            <div class="product-img-wrapper">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Liquid_fertilizer_containers.jpg" alt="بوتاسيوم" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">سماد بوتاسيوم سائل (5 لتر)</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-light">(88 تقييم)</span>
+                </div>
+                <div class="product-price">320 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('سماد بوتاسيوم', 320)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=سماد بوتاسيوم&price=320" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 10 -->
+        <div class="product-card" data-category="tool" data-aos="fade-up" data-aos-delay="100">
+            <div class="product-badge">خصم 15%</div>
+            <div class="product-img-wrapper">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Backpack_sprayer.jpg/800px-Backpack_sprayer.jpg" alt="رشاشة" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">رشاشة مبيدات ظهرية (20 لتر)</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="text-light">(412 تقييم)</span>
+                </div>
+                <div class="product-price">950 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('رشاشة مبيدات', 950)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=رشاشة مبيدات&price=950" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 11 -->
+        <div class="product-card" data-category="seed" data-aos="fade-up" data-aos-delay="200">
+            <div class="product-img-wrapper">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/960px-ARS_cucumber.jpg" alt="خيار" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">بذور خيار صيفي معالجة</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-light">(65 تقييم)</span>
+                </div>
+                <div class="product-price">180 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('بذور خيار', 180)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=بذور خيار&price=180" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 12 -->
+        <div class="product-card" data-category="pesticide" data-aos="fade-up" data-aos-delay="300">
+            <div class="product-badge">احترافي</div>
+            <div class="product-img-wrapper">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Pesticide_bottle.jpg/800px-Pesticide_bottle.jpg" alt="مبيد فطري" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">مبيد فطري وقائي جهازي</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="text-light">(190 تقييم)</span>
+                </div>
+                <div class="product-price">410 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('مبيد فطري', 410)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=مبيد فطري&price=410" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 13 -->
+        <div class="product-card" data-category="seed" data-aos="fade-up" data-aos-delay="100">
+            <div class="product-badge">جديد</div>
+            <div class="product-img-wrapper">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Orange-Fruit-Pieces.jpg/800px-Orange-Fruit-Pieces.jpg" alt="بذور برتقال" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">بذور برتقال "أبو صرة" منقاه</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="text-light">(45 تقييم)</span>
+                </div>
+                <div class="product-price">110 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('بذور برتقال', 110)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=بذور برتقال&price=110" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 14 -->
+        <div class="product-card" data-category="seed" data-aos="fade-up" data-aos-delay="200">
+            <div class="product-badge">جديد</div>
+            <div class="product-img-wrapper">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/800px-Red_Apple.jpg" alt="بذور تفاح" class="product-img" style="object-fit: cover; width: 100%; height: 220px;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">بذور تفاح "ريد ديلشس" مستوردة</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-light">(78 تقييم)</span>
+                </div>
+                <div class="product-price">160 <span>ج.م</span></div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <button class="btn btn-outline" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;" onclick="addToCart('بذور تفاح', 160)">
+                        للسلة <i class="fas fa-cart-plus"></i>
+                    </button>
+                    <a href="checkout.html?product=بذور تفاح&price=160" class="btn btn-primary" style="flex: 1; padding: 10px 5px; font-size: 0.9rem;">شراء الآن <i class="fas fa-credit-card mr-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h3>زراعي <i class="fas fa-leaf text-light" style="color: var(--primary-light) !important;"></i></h3>
+                    <p>المنصة الذكية الأولى المخصصة لدعم الفلاح العربي بأحدث التقنيات التطبيقية والمنتجات الزراعية، لزيادة الكفاءة والإنتاجية.</p>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="marketplace.html">المتجر الزراعي</a></li>
+                        <li><a href="guide.html">إرشاد المحاصيل</a></li>
+                        <li><a href="chat.html">المساعد الذكي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h3>تواصل معنا</h3>
+                    <ul class="footer-links" style="pointer-events: none;">
+                        <li><i class="fas fa-envelope ml-2" style="color: var(--primary-light); width: 25px;"></i> info@zeraei.com</li>
+                        <li><i class="fas fa-phone ml-2" style="color: var(--primary-light); width: 25px;"></i> +20 123 456 7890</li>
+                        <li><i class="fas fa-map-marker-alt ml-2" style="color: var(--primary-light); width: 25px;"></i> منطقة الأعمال، القاهرة، مصر</li>
+                    </ul>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 منصة زراعي. جميع الحقوق محفوظة للشركة الناشئة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الشراء - زراعي</title>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> زراعي
+            </a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="marketplace.html">المتجر</a></li>
+                <li><a href="guide.html">إرشاد المحاصيل</a></li>
+                <li><a href="chat.html">المساعد الذكي 🤖</a></li>
+                <li><a href="login.html" class="btn btn-primary" style="padding: 10px 24px;">تسجيل الدخول <i class="fas fa-user ml-2"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Checkout Content -->
+    <section class="container" style="padding: 120px 0 60px;">
+        <h2 class="text-center text-primary mb-3" style="font-size: 2.5rem; font-weight: 800;" data-aos="fade-down">إتمام عملية الشراء 💳</h2>
+        
+        <div class="checkout-grid">
+            <!-- Order Summary -->
+            <div class="card" data-aos="fade-left" style="align-self: start;">
+                <h3 class="mb-2 text-primary"><i class="fas fa-shopping-basket ml-2"></i> ملخص الطلب</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; font-size: 1.1rem; color: var(--text-dark);">
+                    <span id="product-name">جارِ التحميل...</span>
+                    <span style="color: var(--primary-light);" id="product-price">0 ج.م</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--text-light);">
+                    <span>رسوم التوصيل:</span>
+                    <span>مجاناً</span>
+                </div>
+                <!-- Total -->
+                <div style="border-top: 2px dashed #e2e8f0; padding-top: 15px; display: flex; justify-content: space-between; font-weight: 800; font-size: 1.4rem; color: var(--primary-dark);">
+                    <span>الإجمالي:</span>
+                    <span id="total-price">0 ج.م</span>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="card" data-aos="fade-right">
+                <h3 class="mb-2 text-primary"><i class="fas fa-wallet ml-2"></i> طريقة الدفع</h3>
+                <!-- Tabs -->
+                <div style="display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+                    <button class="btn tab-btn active" id="btn-visa" style="flex: 1; min-width: 150px; font-size: 1.1rem;" onclick="switchTab('visa')">
+                        <i class="fab fa-cc-visa fa-lg mr-2" style="color: #1a1f71; transform: scale(1.5);"></i> بطاقة بنكية
+                    </button>
+                    <button class="btn tab-btn" id="btn-vodafone" style="flex: 1; min-width: 150px; font-size: 1.1rem;" onclick="switchTab('vodafone')">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Vodafone_logo.png" style="width: 24px; margin-left: 10px;" alt="..."> فودافون كاش
+                    </button>
+                </div>
+
+                <!-- Visa Form -->
+                <form id="form-visa" class="validate-form">
+                    <div class="form-group">
+                        <label class="form-label">الاسم على البطاقة</label>
+                        <div class="input-wrapper">
+                            <input type="text" class="form-control" required placeholder="أحمد محمود">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم البطاقة</label>
+                        <div class="input-wrapper">
+                            <input type="text" class="form-control" required placeholder="0000 0000 0000 0000" maxlength="19">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 120px;">
+                            <label class="form-label">تاريخ الانتهاء</label>
+                            <input type="text" class="form-control" required placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 120px;">
+                            <label class="form-label">CVV</label>
+                            <div class="input-wrapper">
+                                <input type="text" class="form-control" required placeholder="123" maxlength="3">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px; font-size: 1.2rem; padding: 16px;">تأكيد الدفع 🔒</button>
+                </form>
+
+                <!-- Vodafone Form -->
+                <form id="form-vodafone" class="validate-form" style="display: none;">
+                    <div style="background: rgba(230,0,0,0.05); border: 1px solid rgba(230,0,0,0.2); border-radius: 10px; padding: 15px; margin-bottom: 25px;">
+                        <h4 style="color: #e60000; margin-bottom: 5px;">تعليمات هامة:</h4>
+                        <p class="text-light" style="font-size: 0.95rem;">يرجى التأكد من أن الرقم المكتوب هو الرقم المشترك في خدمة فودافون كاش، وستصلك رسالة لتأكيد الخصم برقم سري (PIN).</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم هاتف المحفظة</label>
+                        <div class="input-wrapper">
+                            <input type="tel" class="form-control" required placeholder="010XXXXXXXX" pattern="010[0-9]{8}">
+                            <i class="fas fa-mobile-alt" style="color: #e60000;"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-block" style="margin-top: 10px; font-size: 1.2rem; padding: 16px; background: #e60000; color: white; border: none; font-family: 'Cairo', sans-serif; font-weight: 800; border-radius: 50px; box-shadow: 0 8px 20px rgba(230,0,0,0.3);">
+                        ادفع بفودافون كاش <i class="fas fa-bolt mr-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h3>زراعي <i class="fas fa-leaf text-light" style="color: var(--primary-light) !important;"></i></h3>
+                    <p>المنصة الذكية الأولى المخصصة لدعم الفلاح العربي بأحدث التقنيات التطبيقية والمنتجات الزراعية، لزيادة الكفاءة والإنتاجية.</p>
+                </div>
+                <!-- Other footer contents identical -->
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 منصة زراعي. جميع الحقوق محفوظة للشركة الناشئة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

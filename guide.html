@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إرشاد المحاصيل - زراعي</title>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> زراعي
+            </a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="marketplace.html">المتجر</a></li>
+                <li><a href="guide.html" class="active">إرشاد المحاصيل</a></li>
+                <li><a href="chat.html">المساعد الذكي 🤖</a></li>
+                <li><a href="login.html" class="btn btn-primary" style="padding: 10px 24px;">تسجيل الدخول <i class="fas fa-user ml-2"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container" data-aos="fade-down">
+            <h1>إرشاد المحاصيل 🌱</h1>
+            <p>دليلك الزراعي الشامل والمُفصل لزراعة مختلف الأنواع في الأراضي المصرية والعربية بناءً على أفضل المعايير التكنولوجية الحديثة.</p>
+        </div>
+    </header>
+
+    <!-- Crop Grid -->
+    <section class="container crop-grid">
+        
+        <!-- Crop 1 -->
+        <div class="crop-card" data-aos="zoom-in" data-aos-delay="100" onclick="openCropModal('الطماطم', 'تُزرع العروة الصيفية من فبراير إلى مايو، والعروة النيلية في يونيو ويوليو.', 'تفضل التربة الرملية أو الصفراء جيدة الصرف وذات الملوحة المستقرة.', 'ري منتظم مع تجنب التعطيش الشديد أو الغمر الكثيف. يُنصح بقوة بنظام الري بالتنقيط.', 'الإصابة بالذبابة البيضاء والندوة المبكرة. العلاج: الرش الوقائي بمبيدات فطرية وحشرية معتمدة.')">
+            <div class="crop-img-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg" alt="طماطم" class="crop-img" style="object-fit: cover; width: 100%; height: 200px;"></div>
+            <div class="crop-title">الطماطم 🍅</div>
+        </div>
+
+        <!-- Crop 2 -->
+        <div class="crop-card" data-aos="zoom-in" data-aos-delay="200" onclick="openCropModal('القمح', 'يُزرع المحصول من منتصف نوفمبر حتى منتصف ديسمبر، وهي الفترة المثلى.', 'يجود بشكل ممتاز في الأراضي الطينية الخصبة والأراضي الصفراء.', 'يحتاج من 4 إلى 5 ريات خلال فصل النمو، مع العناية الشديدة بمرحلة التزهير (طرد السنابل).', 'الصدأ الأصفر، التفحم، وحشرة المن. العلاج: استخدام تقاوي معتمدة ومقاومة، والرش بمبيدات متخصصة.')">
+            <div class="crop-img-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Vehn%C3%A4pelto_6.jpg/960px-Vehn%C3%A4pelto_6.jpg" alt="قمح" class="crop-img" style="object-fit: cover; width: 100%; height: 200px;"></div>
+            <div class="crop-title">القمح 🌾</div>
+        </div>
+
+        <!-- Crop 3 -->
+        <div class="crop-card" data-aos="zoom-in" data-aos-delay="300" onclick="openCropModal('الذرة', 'يُزرع في منتصف أبريل للذرة الشامية، وحتى منتصف الصيف حسب النوع.', 'يفضل الأراضي الخصبة سواء كانت طينية أو صفراء لتوفير تغذية عالية.', 'محصول استهلاكي عالي للمياه، يجب الري كل 10-14 يوماً مع مراعاة حالة الطقس.', 'دودة الحشد الخريفية والدودة القارضة. العلاج: المتابعة المستمرة ورش القلب الداخلي بالمبيدات الحشرية المناسبة.')">
+            <div class="crop-img-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Zea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg" alt="ذرة" class="crop-img" style="object-fit: cover; width: 100%; height: 200px;"></div>
+            <div class="crop-title">الذرة 🌽</div>
+        </div>
+
+        <!-- Crop 4 -->
+        <div class="crop-card" data-aos="zoom-in" data-aos-delay="400" onclick="openCropModal('البطاطس', 'محصول له عروات: العروة الصيفية (يناير وفبراير) والنيلية (أغسطس وسبتمبر).', 'تتطلب تربة رملية وخفيفة هشة لسماح الدرنات بالنمو وتجنب التعفن.', 'ري معتدل لتجنب تشقق الدرنة أو تحفيز تكاثر الفطريات، ويفضل الري بالرش.', 'الندوة المتأخرة والعفن البكتيري. مسافات الزراعة الجيدة واستخدام مبيدات نحاسية وقائية هو أفضل حل.')">
+            <div class="crop-img-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/960px-Patates.jpg" alt="بطاطس" class="crop-img" style="object-fit: cover; width: 100%; height: 200px;"></div>
+            <div class="crop-title">البطاطس 🥔</div>
+        </div>
+
+        <!-- Crop 5 -->
+        <div class="crop-card" data-aos="zoom-in" data-aos-delay="100" onclick="openCropModal('الفراولة', 'تُزرع شتلات الفراولة من منتصف سبتمبر وحتى أواخر أكتوبر.', 'تربة رملية أو صفراء خفيفة جيدة الصرف وذات ملوحة منخفضة جداً.', 'تتطلب ري بالتنقيط للحفاظ على نسبة رطوبة معتدلة دون الإضرار بالثمر.', 'العناكب بصورة أساسية، والعفن الرمادي. يجب المتابعة الدورية ورش مبيدات أكاروسية متخصصة ومبيدات فطرية.')">
+            <div class="crop-img-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/960px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg" alt="فراولة" class="crop-img" style="object-fit: cover; width: 100%; height: 200px;"></div>
+            <div class="crop-title">الفراولة 🍓</div>
+        </div>
+
+        <!-- Crop 6 -->
+        <div class="crop-card" data-aos="zoom-in" data-aos-delay="200" onclick="openCropModal('البصل', 'موسم الزراعة الرئيسي يبدأ في الخريف (أكتوبر-ديسمبر) بشتلات جاهزة.', 'تربة طميية أو صفراء معتدلة وتجنب الأراضي الغدقة سيئة الصرف لمنع تعفن البصيلات.', 'يروى كل أسبوعين في البداية مع الانقطاع التام عن الري قبل الحصاد بشهر حتى تجف الأعناق.', 'البياض الزغبي الذي ينتشر في الرطوبة العالية. العلاج عبر مبيدات نحاسية فطرية ومراعاة المسافات بين الشتلات.')">
+            <div class="crop-img-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/960px-Mixed_onions.jpg" alt="بصل" class="crop-img" style="object-fit: cover; width: 100%; height: 200px;"></div>
+            <div class="crop-title">البصل 🧅</div>
+        </div>
+
+        <!-- Crop 7 -->
+        <div class="crop-card" data-aos="zoom-in" data-aos-delay="300" onclick="openCropModal('القطن', 'المحصول الصيفي الاستراتيجي؛ يزرع من منتصف مارس إلى منتصف أبريل كحد أقصى.', 'الأراضي الطينية العميقة عالية الخصوبة، وجيدة التهوية.', 'الاهتمام بالري خلال طور التزهير وتكون اللوز بمعدل كل أسبوعين إلى 3 أسابيع وتلافي التعطيش.', 'دودة ورق القطن وديدان اللوز بمختلف أنواعها. يتم الاعتماد على برامج مكافحة الدولة والمبيدات الحشرية المخصصة بقوة.')">
+            <div class="crop-img-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/CottonPlant.JPG/960px-CottonPlant.JPG" alt="قطن" class="crop-img" style="object-fit: cover; width: 100%; height: 200px;"></div>
+            <div class="crop-title">القطن 🧶</div>
+        </div>
+
+        <!-- Crop 8 -->
+        <div class="crop-card" data-aos="zoom-in" data-aos-delay="400" onclick="openCropModal('المانجو', 'يفضل زراعة الشتلات في الربيع (مارس-أبريل) أو أوائل الخريف.', 'تفضل بشدة الأراضي الرملية أو الصفراء الخفيفة جيدة الصرف، شرط انخفاض تركيز الأملاح.', 'ري وفير خلال أشهر الصيف والنمو الخضري ثم يقلل الري بشدة شتاءً وأثناء عملية التزهير لدفع الشجرة لإنتاج الثمار.', 'البياض الدقيقي والعفن الهبابي والحشرات القشرية. يتطلب برنامح رش دوري للكبريت الميكروني ومبيدات متخصصة بعد التقليم.')">
+            <div class="crop-img-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Mangos_-_single_and_halved.jpg/960px-Mangos_-_single_and_halved.jpg" alt="مانجو" class="crop-img" style="object-fit: cover; width: 100%; height: 200px;"></div>
+            <div class="crop-title">المانجو 🥭</div>
+        </div>
+
+    </section>
+
+    <!-- Crop Details Modal -->
+    <div class="modal-overlay" id="crop-modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeCropModal()"><i class="fas fa-times"></i></div>
+            <div style="text-align: center;">
+                <h2 class="modal-title" id="modal-title">اسم المحصول</h2>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="detail-text">
+                    <h4>مواعيد الزراعة المثلى</h4>
+                    <p id="modal-time">تفاصيل المواعيد...</p>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fas fa-mountain"></i></div>
+                <div class="detail-text">
+                    <h4>نوع التربة المطلوبة</h4>
+                    <p id="modal-soil">تفاصيل التربة...</p>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fas fa-tint"></i></div>
+                <div class="detail-text">
+                    <h4>برنامج الري</h4>
+                    <p id="modal-irrigation">تفاصيل الري...</p>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon"><i class="fas fa-bug"></i></div>
+                <div class="detail-text">
+                    <h4>الآفات وطرق العلاج</h4>
+                    <p id="modal-disease">تفاصيل الأمراض...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h3>زراعي <i class="fas fa-leaf text-light" style="color: var(--primary-light) !important;"></i></h3>
+                    <p>المنصة الذكية الأولى المخصصة لدعم الفلاح العربي بأحدث التقنيات التطبيقية والمنتجات الزراعية، لزيادة الكفاءة والإنتاجية.</p>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="marketplace.html">المتجر الزراعي</a></li>
+                        <li><a href="guide.html">إرشاد المحاصيل</a></li>
+                        <li><a href="chat.html">المساعد الذكي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h3>تواصل معنا</h3>
+                    <ul class="footer-links" style="pointer-events: none;">
+                        <li><i class="fas fa-envelope ml-2" style="color: var(--primary-light); width: 25px;"></i> info@zeraei.com</li>
+                        <li><i class="fas fa-phone ml-2" style="color: var(--primary-light); width: 25px;"></i> +20 123 456 7890</li>
+                        <li><i class="fas fa-map-marker-alt ml-2" style="color: var(--primary-light); width: 25px;"></i> منطقة الأعمال، القاهرة، مصر</li>
+                    </ul>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 منصة زراعي. جميع الحقوق محفوظة للشركة الناشئة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

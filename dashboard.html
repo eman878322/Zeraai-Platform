@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - زراعي</title>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" style="position: relative; z-index: 100;">
+        <div class="container nav-container" style="max-width: 1400px;">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> زراعي
+            </a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="marketplace.html">المتجر</a></li>
+                <li><a href="guide.html">إرشاد المحاصيل</a></li>
+                <li><a href="chat.html">المساعد الذكي 🤖</a></li>
+                <li><a href="#" class="btn btn-outline" style="padding: 8px 20px;"><i class="fas fa-sign-out-alt mr-2"></i> خروج</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="user-profile-sm">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="User">
+                <h3 style="color: var(--primary-dark); font-weight: 800;">أحمد محمود</h3>
+                <p class="text-light" style="font-size: 0.9rem;">مزارع بمحافظة المنيا</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="fas fa-chart-pie"></i> نظرة عامة</a></li>
+                <li><a href="#"><i class="fas fa-shopping-bag"></i> طلباتي</a></li>
+                <li><a href="#"><i class="fas fa-seedling"></i> مزرعتي</a></li>
+                <li><a href="#"><i class="fas fa-wallet"></i> المحفظة</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <button class="mobile-sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">
+                <i class="fas fa-bars"></i> إظهار القائمة
+            </button>
+            
+            <div style="margin-bottom: 30px;" data-aos="fade-down">
+                <h1 style="color: var(--primary-dark); font-weight: 800; font-size: 2.2rem;">مرحباً بك، أحمد! 👋</h1>
+                <p class="text-light">إليك ملخص سريع لنشاط مزرعتك وطلباتك الأخيرة.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-cards">
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon" style="background: rgba(76, 175, 80, 0.1); color: var(--primary-light);">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>الطلبات الكلية</h4>
+                        <p>12</p>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon" style="background: rgba(255, 214, 0, 0.1); color: #d97706;">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>المصروفات (ج.م)</h4>
+                        <p>4,250</p>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>مساحة المزرعة</h4>
+                        <p>5 <span style="font-size: 1rem; color: var(--text-light);">فدادين</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div data-aos="fade-up" data-aos-delay="400">
+                <h2 style="color: var(--primary-dark); margin-bottom: 20px; font-weight: 800;"><i class="fas fa-history ml-2" style="color: var(--primary-light);"></i> أحدث الطلبات</h2>
+                <div style="background: var(--white); padding: 5px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>تاريخ الطلب</th>
+                                <th>المنتج</th>
+                                <th>الإجمالي</th>
+                                <th>حالة الطلب</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-8921</td>
+                                <td>12 أكتوبر 2026</td>
+                                <td>سماد يوريا 46% + 2 منتج آخر</td>
+                                <td>1,200 ج.م</td>
+                                <td><span class="status-badge status-success">مكتمل</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-9043</td>
+                                <td>25 أكتوبر 2026</td>
+                                <td>بذور طماطم هجينة F1</td>
+                                <td>120 ج.م</td>
+                                <td><span class="status-badge status-pending">قيد التوصيل</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-9102</td>
+                                <td>واليوم</td>
+                                <td>جرار يدوي للحراثة</td>
+                                <td>1,200 ج.م</td>
+                                <td><span class="status-badge status-pending">قيد المعالجة</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

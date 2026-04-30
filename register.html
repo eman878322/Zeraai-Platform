@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - زراعي</title>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> زراعي
+            </a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="marketplace.html">المتجر</a></li>
+                <li><a href="guide.html">إرشاد المحاصيل</a></li>
+                <li><a href="chat.html">المساعد الذكي 🤖</a></li>
+                <li><a href="login.html" class="btn btn-primary" style="padding: 10px 24px;">تسجيل الدخول <i class="fas fa-user ml-2"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card" data-aos="zoom-in" data-aos-duration="600">
+            <div class="auth-header">
+                <i class="fas fa-user-plus"></i>
+                <h1>إنشاء حساب جديد</h1>
+                <p class="text-light">انضم إلى أكبر مجتمع زراعي متطور في المنطقة</p>
+            </div>
+
+            <form class="validate-form" novalidate>
+                
+                <div class="name-row">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأول</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" name="fname" class="form-control" placeholder="الاسم" required>
+                        </div>
+                        <div class="error-text">أدخل الإسم الأول.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">اسم العائلة</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-users"></i>
+                            <input type="text" name="lname" class="form-control" placeholder="العائلة" required>
+                        </div>
+                        <div class="error-text">أدخل إسم العائلة.</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="email" class="form-control" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="error-text">يرجى إدخال بريد إلكتروني صالح.</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <div class="error-text">هذا الحقل مطلوب.</div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label">تأكيد كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-shield-alt"></i>
+                        <input type="password" name="confirm_password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <div class="error-text">تأكيد كلمة المرور مطلوب.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="font-size: 1.1rem;">تأكيد التسجيل <i class="fas fa-check mt-1 mr-2"></i></button>
+
+                <div class="auth-links">
+                    <span style="color: var(--text-light);">لديك حساب بالفعل؟</span>
+                    <a href="login.html">تسجيل الدخول من هنا</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

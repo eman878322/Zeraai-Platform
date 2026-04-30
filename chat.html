@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعد الذكي - زراعي</title>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> زراعي
+            </a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="marketplace.html">المتجر</a></li>
+                <li><a href="guide.html">إرشاد المحاصيل</a></li>
+                <li><a href="chat.html" class="active">المساعد الذكي 🤖</a></li>
+                <li><a href="login.html" class="btn btn-primary" style="padding: 10px 24px;">تسجيل الدخول <i class="fas fa-user ml-2"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+        <div class="chat-box" data-aos="fade-up" data-aos-duration="800">
+            <div class="chat-header">
+                <i class="fas fa-robot"></i>
+                <div class="chat-header-info">
+                    <h2>المساعد الزراعي الذكي</h2>
+                    <p><span class="status-dot"></span> متصل الآن - جاهز للإجابة على استفساراتك</p>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat">
+                <div class="message bot-msg">
+                    <strong>المساعد:</strong> مرحباً بك في منصة زراعي! 🌱<br><br>أنا المساعد الذكي، كيف يمكنني مساعدتك في مزرعتك اليوم؟ يمكنك سؤالي عن الآفات، مواعيد الزراعة، أو طرق الري التقنية.
+                </div>
+                
+                <div class="typing-indicator" id="typing">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+            
+            <div class="quick-replies">
+                <button class="quick-reply-btn" onclick="document.getElementById('userInput').value=this.innerText; sendMessage();">كيف أعالج اصفرار الأوراق؟</button>
+                <button class="quick-reply-btn" onclick="document.getElementById('userInput').value=this.innerText; sendMessage();">ما هو أفضل وقت للري؟</button>
+                <button class="quick-reply-btn" onclick="document.getElementById('userInput').value=this.innerText; sendMessage();">علاج حشرة المن</button>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="userInput" class="chat-input" placeholder="اكتب سؤالك هنا..." onkeypress="handleKeyPress(event)">
+                <button class="btn-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h3>زراعي <i class="fas fa-leaf text-light" style="color: var(--primary-light) !important;"></i></h3>
+                    <p>المنصة الذكية الأولى المخصصة لدعم الفلاح العربي بأحدث التقنيات التطبيقية والمنتجات الزراعية، لزيادة الكفاءة والإنتاجية.</p>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="marketplace.html">المتجر الزراعي</a></li>
+                        <li><a href="guide.html">إرشاد المحاصيل</a></li>
+                        <li><a href="chat.html">المساعد الذكي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h3>تواصل معنا</h3>
+                    <ul class="footer-links" style="pointer-events: none;">
+                        <li><i class="fas fa-envelope ml-2" style="color: var(--primary-light); width: 25px;"></i> info@zeraei.com</li>
+                        <li><i class="fas fa-phone ml-2" style="color: var(--primary-light); width: 25px;"></i> +20 123 456 7890</li>
+                        <li><i class="fas fa-map-marker-alt ml-2" style="color: var(--primary-light); width: 25px;"></i> منطقة الأعمال، القاهرة، مصر</li>
+                    </ul>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 منصة زراعي. جميع الحقوق محفوظة للشركة الناشئة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
